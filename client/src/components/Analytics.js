@@ -24,10 +24,15 @@ function Analytics({ token }) {
     const width = 600 - margin.left - margin.right;
     const height = 350 - margin.top - margin.bottom;
 
+    const totalW = width + margin.left + margin.right;
+    const totalH = height + margin.top + margin.bottom;
     const svg = d3.select(container)
       .append('svg')
-      .attr('width', width + margin.left + margin.right)
-      .attr('height', height + margin.top + margin.bottom)
+      .attr('viewBox', `0 0 ${totalW} ${totalH}`)
+      .attr('preserveAspectRatio', 'xMidYMid meet')
+      .attr('width', '100%')
+      .style('max-width', `${totalW}px`)
+      .style('height', 'auto')
       .append('g')
       .attr('transform', `translate(${margin.left},${margin.top})`);
 
@@ -70,8 +75,11 @@ function Analytics({ token }) {
 
     const svg = d3.select(container)
       .append('svg')
-      .attr('width', width)
-      .attr('height', height)
+      .attr('viewBox', `0 0 ${width} ${height}`)
+      .attr('preserveAspectRatio', 'xMidYMid meet')
+      .attr('width', '100%')
+      .style('max-width', `${width}px`)
+      .style('height', 'auto')
       .append('g')
       .attr('transform', `translate(${width / 2},${height / 2})`);
 
